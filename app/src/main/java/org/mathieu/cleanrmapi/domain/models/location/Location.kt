@@ -1,6 +1,6 @@
 package org.mathieu.cleanrmapi.domain.models.location
 
-import org.mathieu.cleanrmapi.domain.models.character.Character
+import org.mathieu.cleanrmapi.domain.models.character.CharacterPreview
 
 /**
  * Represents a specific location within a universe or dimension.
@@ -16,5 +16,5 @@ data class Location(
     val name: String,
     val type: String,
     val dimension: String,
-    val residents: List<Character>
+    val residents: List<CharacterPreview>
 )
