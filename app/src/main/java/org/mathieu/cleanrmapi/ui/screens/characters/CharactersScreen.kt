@@ -33,7 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.SubcomposeAsyncImage
-import org.mathieu.cleanrmapi.domain.models.character.Character
+import org.mathieu.cleanrmapi.domain.models.character.CharacterPreview
 import org.mathieu.cleanrmapi.ui.core.composables.PreviewContent
 import org.mathieu.cleanrmapi.ui.core.theme.Purple40
 import org.mathieu.cleanrmapi.ui.navigation.NavScreen
@@ -67,7 +67,7 @@ data object CharactersScreen : NavScreen {
 private fun CharactersContent(
     modifier: Modifier = Modifier,
     state: UIState = UIState(),
-    onSelectCharacter: (Character) -> Unit = { }
+    onSelectCharacter: (CharacterPreview) -> Unit = { }
 ) = Scaffold(modifier = modifier, topBar = {
     Text(
         modifier = Modifier
@@ -118,7 +118,7 @@ private fun CharactersContent(
 
 @Composable
 private fun CharacterCard(
-    modifier: Modifier, character: Character
+    modifier: Modifier, character: CharacterPreview
 ) =
     Row(
         modifier = modifier

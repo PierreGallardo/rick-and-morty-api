@@ -2,15 +2,16 @@ package org.mathieu.cleanrmapi.domain.repositories
 
 import kotlinx.coroutines.flow.Flow
 import org.mathieu.cleanrmapi.domain.models.character.Character
+import org.mathieu.cleanrmapi.domain.models.character.CharacterPreview
 
 interface CharacterRepository {
     /**
      * Fetches a list of characters from the data source. The function streams the results
-     * as a [Flow] of [List] of [Character] objects.
+     * as a [Flow] of [List] of [CharacterPreview] objects.
      *
      * @return A flow emitting a list of characters.
      */
-    suspend fun getCharacters(): Flow<List<Character>>
+    suspend fun getCharacters(): Flow<List<CharacterPreview>>
 
     /**
      * Loads more characters from the data source, usually used for pagination purposes.

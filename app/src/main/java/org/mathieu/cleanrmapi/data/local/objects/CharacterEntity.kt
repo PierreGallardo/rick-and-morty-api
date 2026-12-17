@@ -7,7 +7,9 @@ import org.mathieu.cleanrmapi.data.remote.responses.CharacterResponse
 import org.mathieu.cleanrmapi.data.repositories.tryOrNull
 import org.mathieu.cleanrmapi.domain.models.character.Character
 import org.mathieu.cleanrmapi.domain.models.character.CharacterGender
+import org.mathieu.cleanrmapi.domain.models.character.CharacterPreview
 import org.mathieu.cleanrmapi.domain.models.character.CharacterStatus
+import org.mathieu.cleanrmapi.domain.models.location.LocationPreview
 
 /**
  * Room entity of a character stored in the local database.
@@ -71,11 +73,12 @@ internal fun CharacterResponse.toEntity() = CharacterEntity(
 /**
  * Maps the persisted [CharacterEntity] to the domain [Character].
  *
- * Same deterministic conversion as the former `CharacterObject.toModel()`: unknown
- * enum literals fall back to [CharacterStatus.Unknown] / [CharacterGender.Unknown],
- * origin and location stay a name-to-id `Pair`, and the avatar URL is the `image` field.
+ * The full [LocationPreview] is not stored in this entity, so it is passed in by the repository.
+ *
+ * @param location The character's location, or `null` when it is unknown.
+ * @return The domain [Character].
  */
-internal fun CharacterEntity.toModel() = Character(
+internal fun CharacterEntity.toModel(location: LocationPreview?) = Character(
     id = id,
     name = name,
     status = tryOrNull { CharacterStatus.valueOf(status) } ?: CharacterStatus.Unknown,
@@ -83,6 +86,16 @@ internal fun CharacterEntity.toModel() = Character(
     type = type,
     gender = tryOrNull { CharacterGender.valueOf(gender) } ?: CharacterGender.Unknown,
     origin = originName to originId,
-    location = locationName to locationId,
+    location = location,
+    avatarUrl = image
+)
+
+/**
+ * Maps the persisted [CharacterEntity] to the domain [CharacterPreview].
+ */
+
+internal fun CharacterEntity.toPreview() = CharacterPreview(
+    id = id,
+    name = name,
     avatarUrl = image
 )

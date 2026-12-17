@@ -8,12 +8,17 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.mathieu.cleanrmapi.data.local.CharacterDao
+import org.mathieu.cleanrmapi.data.local.LocationDao
 import org.mathieu.cleanrmapi.data.local.objects.CharacterEntity
 import org.mathieu.cleanrmapi.data.local.objects.toEntity
 import org.mathieu.cleanrmapi.data.local.objects.toModel
+import org.mathieu.cleanrmapi.data.local.objects.toPreview
 import org.mathieu.cleanrmapi.data.remote.CharacterApi
+import org.mathieu.cleanrmapi.data.remote.LocationApi
 import org.mathieu.cleanrmapi.data.remote.responses.CharacterResponse
 import org.mathieu.cleanrmapi.domain.models.character.Character
+import org.mathieu.cleanrmapi.domain.models.character.CharacterPreview
+import org.mathieu.cleanrmapi.domain.models.location.LocationPreview
 import org.mathieu.cleanrmapi.domain.repositories.CharacterRepository
 
 private const val CHARACTER_PREFS = "character_repository_preferences"
@@ -26,13 +31,15 @@ private val Context.dataStore by preferencesDataStore(
 internal class CharacterRepositoryImpl(
     private val context: Context,
     private val characterApi: CharacterApi,
-    private val characterDao: CharacterDao
+    private val characterDao: CharacterDao,
+    private val locationApi: LocationApi,
+    private val locationDao: LocationDao
 ) : CharacterRepository {
 
-    override suspend fun getCharacters(): Flow<List<Character>> =
+    override suspend fun getCharacters(): Flow<List<CharacterPreview>> =
         characterDao
             .getCharacters()
-            .mapElement(transform = CharacterEntity::toModel)
+            .mapElement(transform = CharacterEntity::toPreview)
             .also { if (it.first().isEmpty()) fetchNext() }
 
 
@@ -72,28 +79,30 @@ internal class CharacterRepositoryImpl(
 
 
     /**
-     * Retrieves the character with the specified ID.
+     * Returns the preview of the location with the given ID.
      *
-     * The function follows these steps:
-     * 1. Tries to fetch the character from the local storage.
-     * 2. If not found locally, it fetches the character from the API.
-     * 3. Upon successful API retrieval, it saves the character to local storage.
-     * 4. If the character is still not found, it throws an exception.
+     * Reads it from the local storage first; if missing, fetches it from the API and saves it.
      *
-     * @param id The unique identifier of the character to retrieve.
-     * @return The [Character] object representing the character details.
-     * @throws Exception If the character cannot be found both locally and via the API.
+     * @param locationId The location ID, or `-1` when the location is unknown.
+     * @return The [LocationPreview], or `null` when the location is unknown or not found.
      */
-    override suspend fun getCharacter(id: Int): Character =
-        characterDao.getCharacter(id)?.toModel()
-            ?: characterApi.getCharacter(id = id)?.let { response ->
-                val obj = response.toEntity()
-                characterDao.insert(obj)
-                obj.toModel()
-            }
+    override suspend fun getCharacter(id: Int): Character {
+        val entity = characterDao.getCharacter(id)
+            ?: characterApi.getCharacter(id = id)?.toEntity()?.also { characterDao.insert(it) }
             ?: throw Exception("Character not found.")
 
+        return entity.toModel(location = getLocationPreview(entity.locationId))
+    }
 
+
+    private suspend fun getLocationPreview(locationId: Int): LocationPreview? {
+        if (locationId == -1) return null
+
+        val entity = locationDao.getLocation(locationId)
+            ?: locationApi.getLocation(locationId)?.toEntity()?.also { locationDao.insert(it) }
+
+        return entity?.toPreview()
+    }
 }
 
 
