@@ -1,6 +1,7 @@
 package org.mathieu.cleanrmapi.data.remote.responses
 
 import kotlinx.serialization.Serializable
+import org.mathieu.cleanrmapi.domain.models.character.CharacterPreview
 
 /**
  * Represents detailed information about a character, typically received from an API response.
@@ -37,3 +38,9 @@ internal data class CharacterResponse(
 @Serializable
 internal data class CharacterLocationResponse(val name: String, val url: String)
 
+/** Map the API [CharacterResponse] with the domain [CharacterPreview]. */
+internal fun CharacterResponse.toPreview() = CharacterPreview(
+    id = id,
+    name = name,
+    avatarUrl = image
+)

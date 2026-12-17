@@ -1,5 +1,6 @@
 package org.mathieu.cleanrmapi.di
-
+import org.mathieu.cleanrmapi.data.repositories.LocationRepositoryImpl
+import org.mathieu.cleanrmapi.domain.repositories.LocationRepository
 import android.app.Application
 import androidx.room.Room
 import io.ktor.client.HttpClient
@@ -49,4 +50,5 @@ val dataModule = module {
     single { LocationApi(get()) }
 
     single<CharacterRepository> { CharacterRepositoryImpl(get(), get(), get(), get(), get()) }
+    single<LocationRepository> { LocationRepositoryImpl(get(), get(), get()) }
 }
