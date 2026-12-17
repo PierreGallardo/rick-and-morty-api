@@ -2,6 +2,7 @@ package org.mathieu.cleanrmapi.data.local.objects
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import org.mathieu.cleanrmapi.data.extensions.extractIdOrNull
 import org.mathieu.cleanrmapi.data.local.CharacterDatabase
 import org.mathieu.cleanrmapi.data.remote.responses.CharacterResponse
 import org.mathieu.cleanrmapi.data.repositories.tryOrNull
@@ -50,10 +51,10 @@ class CharacterEntity(
 )
 
 /**
- * Maps the wire DTO [CharacterResponse] to the persisted [CharacterEntity].
+ * Maps the API [CharacterResponse] to the [CharacterEntity] saved in Room.
  *
- * Field values are carried over exactly as the former `CharacterResponse.toRealmObject()`
- * did, including the `originId` / `locationId` fallbacks (`tryOrNull { ...url.split("/").last().toInt() } ?: -1`).
+ * The IDs of the origin and of the location are read at the end of their URL,
+ * -1 when the URL is empty (unknown location).
  */
 internal fun CharacterResponse.toEntity() = CharacterEntity(
     id = id,
@@ -63,9 +64,9 @@ internal fun CharacterResponse.toEntity() = CharacterEntity(
     type = type,
     gender = gender,
     originName = origin.name,
-    originId = tryOrNull { origin.url.split("/").last().toInt() } ?: -1,
+    originId = origin.url.extractIdOrNull() ?: -1,
     locationName = location.name,
-    locationId = tryOrNull { location.url.split("/").last().toInt() } ?: -1,
+    locationId = location.url.extractIdOrNull() ?: -1,
     image = image,
     created = created
 )
@@ -90,10 +91,7 @@ internal fun CharacterEntity.toModel(location: LocationPreview?) = Character(
     avatarUrl = image
 )
 
-/**
- * Maps the persisted [CharacterEntity] to the domain [CharacterPreview].
- */
-
+/** Maps the [CharacterEntity] saved in Room to the domain [CharacterPreview]. */
 internal fun CharacterEntity.toPreview() = CharacterPreview(
     id = id,
     name = name,

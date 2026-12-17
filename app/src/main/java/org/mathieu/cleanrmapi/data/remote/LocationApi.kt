@@ -6,13 +6,14 @@ import io.ktor.client.request.get
 import io.ktor.http.HttpStatusCode
 import org.mathieu.cleanrmapi.data.remote.responses.LocationResponse
 
+/** Calls of the API for the locations. */
 internal class LocationApi(private val client: HttpClient) {
 
     /**
-     * Fetches the details of a Location with the given ID from the service.
+     * Fetches the details of a location with the given ID from the service.
      *
-     * @param id The unique identifier of the location
-     * @return The [LocationResponse] representing the location .
+     * @param id The unique identifier of the location.
+     * @return The [LocationResponse] representing the location.
      * @throws HttpException if the request fails or if the status code is not [HttpStatusCode.OK].
      */
     suspend fun getLocation(id: Int): LocationResponse? = client

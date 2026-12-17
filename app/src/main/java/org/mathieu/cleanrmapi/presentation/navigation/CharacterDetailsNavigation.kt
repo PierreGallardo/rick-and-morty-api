@@ -18,5 +18,4 @@ interface CharacterDetailsNavigation {
      * @param locationId ID of the location.
      */
     fun showLocationDetails(locationId: Int)
-
 }

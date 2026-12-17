@@ -54,7 +54,6 @@ data object CharactersScreen : NavScreen {
     }
 }
 
-
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalAnimationApi::class)
 @Composable
 private fun CharactersContent(
@@ -109,10 +108,8 @@ private fun CharactersContent(
 
 }
 
-
 @Preview
 @Composable
 private fun CharactersPreview() = PreviewContent {
     CharactersContent()
 }
-

@@ -4,9 +4,9 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.mathieu.cleanrmapi.presentation.navigation.CharacterDetailsNavigation
 import org.mathieu.cleanrmapi.presentation.navigation.CharactersNavigation
+import org.mathieu.cleanrmapi.presentation.navigation.LocationDetailsNavigation
 import org.mathieu.cleanrmapi.ui.navigation.AppRouter
 import org.mathieu.cleanrmapi.ui.screens.characterdetails.CharacterDetailsScreen
-import org.mathieu.cleanrmapi.presentation.navigation.LocationDetailsNavigation
 import org.mathieu.cleanrmapi.ui.screens.locationdetails.LocationDetailsScreen
 
 /**
@@ -58,4 +58,3 @@ internal class LocationDetailsNavigationImpl(
         router.pop()
     }
 }
-

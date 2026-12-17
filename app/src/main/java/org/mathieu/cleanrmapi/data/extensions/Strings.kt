@@ -1,9 +1,9 @@
 package org.mathieu.cleanrmapi.data.extensions
 
 /**
- * Extract id at the last of URL, ex : location/3 -> 3
- * @receiver An URL
- * @return An id, such as the last segment of th URL (id) or if -1 is null.
+ * Extracts the ID at the end of a URL, ex: ".../location/3" -> 3.
+ *
+ * @receiver The URL.
+ * @return The ID, or null if the end of the URL is not a number.
  */
-
 fun String.extractIdOrNull(): Int? = split("/").last().toIntOrNull()

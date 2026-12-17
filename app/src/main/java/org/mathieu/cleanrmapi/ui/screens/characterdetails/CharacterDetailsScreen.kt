@@ -16,7 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil3.compose.SubcomposeAsyncImage
+import org.mathieu.cleanrmapi.domain.models.location.LocationPreview
 import org.mathieu.cleanrmapi.ui.core.composables.LocationCard
 import org.mathieu.cleanrmapi.ui.core.composables.PreviewContent
 import org.mathieu.cleanrmapi.ui.core.theme.Purple40
@@ -92,7 +93,7 @@ private fun CharacterDetailsContent(
             modifier = Modifier
                 .padding(16.dp)
                 .clickable(onClick = onClickBack),
-            imageVector = Icons.Default.ArrowBack,
+            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
             contentDescription = "",
             colorFilter = ColorFilter.tint(Color.White)
         )
@@ -147,8 +148,6 @@ private fun CharacterDetailsContent(
                                 )
                             )
                     )
-
-
                 }
 
                 Column(
@@ -177,16 +176,19 @@ private fun CharacterDetailsContent(
                         )
                     }
                 }
-
-
             }
         }
     }
 }
 
-
 @Preview
 @Composable
 private fun CharacterDetailsPreview() = PreviewContent {
-    CharacterDetailsContent()
+    CharacterDetailsContent(
+        state = UIState(
+            isLoading = false,
+            name = "Rick Sanchez",
+            location = LocationPreview(id = 3, name = "Citadel of Ricks", type = "Space station", dimension = "unknown")
+        )
+    )
 }

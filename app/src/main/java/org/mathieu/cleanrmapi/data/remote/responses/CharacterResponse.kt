@@ -38,7 +38,7 @@ internal data class CharacterResponse(
 @Serializable
 internal data class CharacterLocationResponse(val name: String, val url: String)
 
-/** Map the API [CharacterResponse] with the domain [CharacterPreview]. */
+/** Maps the API [CharacterResponse] to the domain [CharacterPreview]. */
 internal fun CharacterResponse.toPreview() = CharacterPreview(
     id = id,
     name = name,

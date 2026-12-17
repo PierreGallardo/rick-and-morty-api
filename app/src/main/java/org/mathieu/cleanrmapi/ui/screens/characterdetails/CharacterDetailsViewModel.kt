@@ -7,8 +7,6 @@ import org.mathieu.cleanrmapi.domain.repositories.CharacterRepository
 import org.mathieu.cleanrmapi.managers.VibrationManager
 import org.mathieu.cleanrmapi.presentation.navigation.CharacterDetailsNavigation
 import org.mathieu.cleanrmapi.ui.core.ViewModel
-import kotlin.getValue
-
 
 /**
  * Event channel of the details screen.
@@ -23,8 +21,14 @@ class CharacterDetailsViewModel(application: Application) : ViewModel<CharacterD
     private val characterRepository: CharacterRepository by inject()
 
     private val characterDetailsNavigation: CharacterDetailsNavigation by inject()
+
     private val vibrationManager: VibrationManager by inject()
 
+    /**
+     * Loads the character to show.
+     *
+     * @param characterId ID of the character.
+     */
     fun init(characterId: Int) {
 
         fetchData(
@@ -54,9 +58,17 @@ class CharacterDetailsViewModel(application: Application) : ViewModel<CharacterD
         vibrationManager.vibrate()
         state.value.location?.let { characterDetailsNavigation.showLocationDetails(locationId = it.id) }
     }
-
 }
 
+/**
+ * State of the character details screen.
+ *
+ * @property isLoading True while the character is loading.
+ * @property avatarUrl The URL of the avatar of the character.
+ * @property name The name of the character.
+ * @property location The location of the character, null if it is unknown.
+ * @property error The error message if the loading fails.
+ */
 data class CharacterDetailsState(
     val isLoading: Boolean = true,
     val avatarUrl: String = "",

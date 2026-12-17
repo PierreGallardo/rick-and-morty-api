@@ -8,6 +8,7 @@ import io.ktor.http.HttpStatusCode
 import org.mathieu.cleanrmapi.data.remote.responses.CharacterResponse
 import org.mathieu.cleanrmapi.data.remote.responses.PaginatedResponse
 
+/** Calls of the API for the characters. */
 internal class CharacterApi(private val client: HttpClient) {
 
     /**
@@ -30,16 +31,15 @@ internal class CharacterApi(private val client: HttpClient) {
         .body()
 
     /**
-     * Fetches characters with only one request.
+     * Fetches several characters with only one request.
      *
-     * @param ids The IDs of the characters separated -> example: "38,45,71"
+     * @param ids The IDs of the characters separated by commas, ex: "38,45,71".
      * @return The list of [CharacterResponse] of these characters.
      */
     suspend fun getCharactersByIds(ids: String): List<CharacterResponse> = client
         .get("character/[$ids]")
         .accept(HttpStatusCode.OK)
         .body()
-
 
     /**
      * Fetches the details of a character with the given ID from the service.

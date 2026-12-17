@@ -28,6 +28,7 @@ private val Context.dataStore by preferencesDataStore(
     name = CHARACTER_PREFS
 )
 
+/** [CharacterRepository] reading the characters from Room first, then from the API. */
 internal class CharacterRepositoryImpl(
     private val context: Context,
     private val characterApi: CharacterApi,
@@ -41,7 +42,6 @@ internal class CharacterRepositoryImpl(
             .getCharacters()
             .mapElement(transform = CharacterEntity::toPreview)
             .also { if (it.first().isEmpty()) fetchNext() }
-
 
     /**
      * Fetches the next batch of characters and saves them to local storage.
@@ -74,9 +74,15 @@ internal class CharacterRepositoryImpl(
 
     }
 
-
     override suspend fun loadMore() = fetchNext()
 
+    override suspend fun getCharacter(id: Int): Character {
+        val entity = characterDao.getCharacter(id)
+            ?: characterApi.getCharacter(id = id)?.toEntity()?.also { characterDao.insert(it) }
+            ?: throw Exception("Character not found.")
+
+        return entity.toModel(location = getLocationPreview(entity.locationId))
+    }
 
     /**
      * Returns the preview of the location with the given ID.
@@ -86,15 +92,6 @@ internal class CharacterRepositoryImpl(
      * @param locationId The location ID, or `-1` when the location is unknown.
      * @return The [LocationPreview], or `null` when the location is unknown or not found.
      */
-    override suspend fun getCharacter(id: Int): Character {
-        val entity = characterDao.getCharacter(id)
-            ?: characterApi.getCharacter(id = id)?.toEntity()?.also { characterDao.insert(it) }
-            ?: throw Exception("Character not found.")
-
-        return entity.toModel(location = getLocationPreview(entity.locationId))
-    }
-
-
     private suspend fun getLocationPreview(locationId: Int): LocationPreview? {
         if (locationId == -1) return null
 
@@ -105,13 +102,14 @@ internal class CharacterRepositoryImpl(
     }
 }
 
-
+/** Runs [block] and returns its result, or null if it throws an exception. */
 fun <T> tryOrNull(block: () -> T) = try {
     block()
 } catch (_: Exception) {
     null
 }
 
+/** Applies [transform] to every element of the lists sent by this flow. */
 inline fun <T, R> Flow<List<T>>.mapElement(crossinline transform: suspend (value: T) -> R): Flow<List<R>> =
     this.map { list ->
         list.map { element -> transform(element) }
