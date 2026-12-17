@@ -49,9 +49,10 @@ class CharacterDetailsViewModel(application: Application) : ViewModel<CharacterD
         characterDetailsNavigation.goBack()
     }
 
-    /** Location card clicked give a vibration */
+    /** Location card clicked: vibrates, then shows the details of the location. */
     fun onLocationClicked() {
         vibrationManager.vibrate()
+        state.value.location?.let { characterDetailsNavigation.showLocationDetails(locationId = it.id) }
     }
 
 }

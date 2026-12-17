@@ -6,6 +6,8 @@ import org.mathieu.cleanrmapi.presentation.navigation.CharacterDetailsNavigation
 import org.mathieu.cleanrmapi.presentation.navigation.CharactersNavigation
 import org.mathieu.cleanrmapi.ui.navigation.AppRouter
 import org.mathieu.cleanrmapi.ui.screens.characterdetails.CharacterDetailsScreen
+import org.mathieu.cleanrmapi.presentation.navigation.LocationDetailsNavigation
+import org.mathieu.cleanrmapi.ui.screens.locationdetails.LocationDetailsScreen
 
 /**
  * The single DI wiring point of the scope: binds every feature navigation intention to its
@@ -19,6 +21,8 @@ internal fun navigationModule(router: AppRouter): Module = module {
     factory<CharactersNavigation> { CharactersNavigationImpl(router) }
 
     factory<CharacterDetailsNavigation> { CharacterDetailsNavigationImpl(router) }
+
+    factory<LocationDetailsNavigation> { LocationDetailsNavigationImpl(router) }
 }
 
 /** Decides how the scope back stack changes for each characters navigation intention. */
@@ -39,4 +43,19 @@ internal class CharacterDetailsNavigationImpl(
     override fun goBack() {
         router.pop()
     }
+
+    override fun showLocationDetails(locationId: Int) {
+        router.push(LocationDetailsScreen(locationId))
+    }
 }
+
+/** Decides how the scope back stack changes for each location details navigation intention. */
+internal class LocationDetailsNavigationImpl(
+    private val router: AppRouter
+) : LocationDetailsNavigation {
+
+    override fun goBack() {
+        router.pop()
+    }
+}
+
