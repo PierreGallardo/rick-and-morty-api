@@ -5,6 +5,7 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 import org.mathieu.cleanrmapi.di.dataModule
 import org.mathieu.cleanrmapi.di.domainModule
+import org.mathieu.cleanrmapi.di.managerModule
 
 class CleanRmApiApplication : Application() {
     override fun onCreate() {
@@ -14,6 +15,7 @@ class CleanRmApiApplication : Application() {
             androidContext(this@CleanRmApiApplication)
             modules(dataModule)
             modules(domainModule)
+            modules(managerModule)
         }
     }
 }
