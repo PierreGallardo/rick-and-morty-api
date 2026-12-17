@@ -37,7 +37,7 @@ internal class CharacterApi(private val client: HttpClient) {
      * @return The list of [CharacterResponse] of these characters.
      */
     suspend fun getCharactersByIds(ids: String): List<CharacterResponse> = client
-        .get("character/[$ids]")
+        .get("character/[$ids]") // fetch always a list because [$ids]
         .accept(HttpStatusCode.OK)
         .body()
 

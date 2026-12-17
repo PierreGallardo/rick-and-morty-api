@@ -48,6 +48,9 @@ data class LocationDetailsScreen(val locationId: Int) : NavScreen {
         val viewModel: LocationDetailsViewModel = viewModel()
         val state by viewModel.state.collectAsState()
 
+        //MainComponent is reloaded for each time the state modified
+        //don't need to reload more, just one time at the moment where the screen is in the app
+        //if locationId changed, the init is called and location is reloaded
         LaunchedEffect(locationId) {
             viewModel.init(locationId = locationId)
         }

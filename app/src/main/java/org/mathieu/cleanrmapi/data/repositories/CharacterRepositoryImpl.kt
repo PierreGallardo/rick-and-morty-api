@@ -93,8 +93,9 @@ internal class CharacterRepositoryImpl(
      * @return The [LocationPreview], or `null` when the location is unknown or not found.
      */
     private suspend fun getLocationPreview(locationId: Int): LocationPreview? {
+        //if a character don't have a location (ex: Antenna Rick) so there is -1 and not null because locationId is an integer.
+        //so if locationId is -1, the function return null to doesn't fetch in Api ex : location/-1
         if (locationId == -1) return null
-
         val entity = locationDao.getLocation(locationId)
             ?: locationApi.getLocation(locationId)?.toEntity()?.also { locationDao.insert(it) }
 
